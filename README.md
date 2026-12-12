@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Herbert Cotta, Senior Frontend Engineer. A bronze astrolabe, its plate drawn for the latitude of Rio de Janeiro, turns slowly against a night sky.">
+<img src="assets/hero.svg" width="100%" alt="Herbert Cotta, Senior Frontend Engineer. A bronze astrolabe, its plate drawn for the latitude of Rio de Janeiro, turns into place against a night sky.">
 
 I'm a senior frontend engineer in Rio de Janeiro, 8+ years in. Most of that time went into micro-frontend platforms: React, TypeScript and Vue apps joined with Module Federation, delivered from the edge, tuned for performance and watched through Grafana and Sentry. In 2024 the Azion Partner Awards named me Engineering Jedi Master.
 

@@ -72,7 +72,7 @@ function sky({ total, days }, updated) {
   const s = stats(days);
   const parts = [];
   const N = days.length;
-  const WAVE = 9; // seconds for the light to go round the year
+  const WAVE = 5; // seconds for the light to go round the year, once
 
   // Scale ring: one tick per week, a longer one where a month starts.
   parts.push(`<circle cx="${DX}" cy="${DY}" r="${RS}" fill="none" stroke="${C.bronze}" stroke-width="1.1"/>`);
@@ -98,7 +98,7 @@ function sky({ total, days }, updated) {
   days.forEach((d, i) => {
     const r = R0 + d.weekday * STEP;
     const [x, y] = polar(DX, DY, r, angleOf(i));
-    const delay = r2(-WAVE + (i / N) * WAVE);
+    const delay = r2(0.3 + (i / N) * WAVE);
     const anim = `style="animation-delay:${delay}s"`;
     switch (d.contributionLevel) {
       case 'NONE':
@@ -156,9 +156,9 @@ function sky({ total, days }, updated) {
 .value{font-family:${SERIF};font-size:42px;fill:${C.silver}}
 .sub{font-family:${MONO};font-size:15px;fill:${C.mist}}
 .stamp{font-family:${MONO};font-size:12px;letter-spacing:3px;fill:${C.mist};fill-opacity:.55}
-.p{transform-box:fill-box;transform-origin:center;animation:wave ${WAVE}s linear infinite}
-.today{animation:blink 2.4s ease-in-out infinite}
-@keyframes wave{0%,12%,100%{opacity:.62;transform:scale(1)}3%{opacity:1;transform:scale(1.7)}}
+.p{opacity:.9;animation:wave 1.1s ease-out both}
+.today{animation:blink 1.2s ease-in-out ${WAVE + 0.3}s 3}
+@keyframes wave{0%{opacity:.15}30%{opacity:1}100%{opacity:.9}}
 @keyframes blink{50%{opacity:.35}}`;
 
   const body = `<defs><clipPath id="card"><rect width="${W}" height="${H}" rx="20"/></clipPath>
@@ -249,7 +249,7 @@ function card(p, version) {
 .meta{font-family:${MONO};font-size:14.5px;fill:${C.mist};dominant-baseline:central}
 .link{font-family:${MONO};font-size:14.5px;fill:${C.brass};text-anchor:end;dominant-baseline:central}
 .frame{stroke-dasharray:${per};animation:frame 2.2s cubic-bezier(.6,.1,.3,1) both}
-.live{animation:blink 2.4s ease-in-out infinite}
+.live{animation:blink 1.6s ease-in-out 1s 3}
 @keyframes frame{from{stroke-dashoffset:${per}}}
 @keyframes blink{50%{opacity:.25}}`;
 

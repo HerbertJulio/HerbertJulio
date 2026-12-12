@@ -43,7 +43,7 @@ function hero() {
     const o = r2(0.25 + rand() * 0.6);
     const warm = rand() < 0.14;
     const tw = rand() < 0.3;
-    const style = tw ? ` class="tw" style="animation-duration:${r2(3 + rand() * 5)}s;animation-delay:-${r2(rand() * 6)}s"` : '';
+    const style = tw ? ` class="tw" style="animation-duration:${r2(2.4 + rand() * 2.4)}s;animation-delay:${r2(0.5 + rand() * 4)}s"` : '';
     stars.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${warm ? C.brass : C.silver}" opacity="${o}"${style}/>`);
   }
 
@@ -248,9 +248,9 @@ function hero() {
 .engrave.big{font-weight:500;font-size:11.5px;fill-opacity:1}
 .fecit{font-family:${SERIF};font-size:17px;fill:${C.bronze};text-anchor:middle}
 .star{font-family:${MONO};font-size:8px;fill:${C.brass};fill-opacity:.85;text-anchor:middle;dominant-baseline:central}
-.rete{transform-box:view-box;transform-origin:${CX}px ${CY}px;animation:turn 240s linear infinite}
-.tw{animation:twinkle 5s ease-in-out infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
+.rete{transform-box:view-box;transform-origin:${CX}px ${CY}px;animation:turn 9s cubic-bezier(.15,.55,.2,1) both}
+.tw{animation:twinkle 3s ease-in-out 2}
+@keyframes turn{from{transform:rotate(-40deg)}}
 @keyframes twinkle{50%{opacity:.08}}
 @keyframes engrave{0%{stroke-dashoffset:1400;fill-opacity:0}55%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
 @keyframes cut{from{stroke-dashoffset:90}}
@@ -260,7 +260,7 @@ function hero() {
     width: W,
     height: H,
     title: 'Herbert Cotta, Senior Frontend Engineer',
-    desc: 'A bronze astrolabe on a night sky. Its plate is drawn for the latitude of Rio de Janeiro, 22°54′ S, and its star map turns slowly. Beside it: Herbert Cotta, Senior Frontend Engineer, React, TypeScript, Vue.js, micro-frontends.',
+    desc: 'A bronze astrolabe on a night sky. Its plate is drawn for the latitude of Rio de Janeiro, 22°54′ S, and its star map turns into place. Beside it: Herbert Cotta, Senior Frontend Engineer, React, TypeScript, Vue.js, micro-frontends.',
     css,
     body: parts.join('\n'),
   });
@@ -414,14 +414,14 @@ function contact({ label, mark }, index) {
   const body = `<defs><clipPath id="pill"><rect width="${W}" height="${H}" rx="24"/></clipPath></defs>
 <g clip-path="url(#pill)"><rect width="${W}" height="${H}" fill="${C.night}"/></g>
 <path d="${edge}" fill="none" stroke="${C.bronze}" stroke-opacity=".5" stroke-width="1"/>
-<path d="${edge}" fill="none" stroke="${C.brass}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="orbit" style="animation-delay:-${index * 1.9}s"/>
+<path d="${edge}" fill="none" stroke="${C.brass}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="orbit" style="animation-delay:${r2(0.6 + index * 0.35)}s"/>
 <circle cx="24" cy="24" r="17" fill="${C.deep}" stroke="${C.bronze}" stroke-opacity=".55" stroke-width="1"/>
 ${MARKS[mark]}
 <text x="50" y="24.5" class="label">${esc(label)}</text>`;
   const css = `
 .label{font-family:${MONO};font-weight:500;font-size:${FONT}px;letter-spacing:.6px;fill:${C.silver};dominant-baseline:central}
-.orbit{stroke-dasharray:7 93;animation:orbit 8s linear infinite}
-@keyframes orbit{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}`;
+.orbit{stroke-dasharray:7 93;stroke-opacity:0;animation:orbit 2.6s cubic-bezier(.45,.05,.35,1) both}
+@keyframes orbit{0%{stroke-dashoffset:100;stroke-opacity:0}12%,80%{stroke-opacity:1}100%{stroke-dashoffset:0;stroke-opacity:0}}`;
   return svgDocument({ width: W, height: H, title: label, desc: label, css, body, fonts: ['mono500'] });
 }
 
