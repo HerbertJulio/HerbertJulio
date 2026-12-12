@@ -1,17 +1,18 @@
-<img src="assets/hero.svg" width="100%" alt="Herbert Cotta, Senior Frontend Engineer. A bronze astrolabe, its plate drawn for the latitude of Rio de Janeiro, turns slowly against a night sky.">
-
-I'm a senior frontend engineer in Rio de Janeiro, 8+ years in. Most of that time went into micro-frontend platforms: React, TypeScript and Vue apps joined with Module Federation, delivered from the edge, tuned for performance and watched through Grafana and Sentry. In 2024 the Azion Partner Awards named me Engineering Jedi Master.
-
-These days I build open-source tools for AI coding assistants under the name [Howlks](https://howlks.com).
-
-<p>
-<a href="https://specialistagent.com.br"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/card-specialist-agent.svg" width="49%" alt="Specialist Agent: your AI's package manager. Install, update and switch off the skills, plugins, mods and MCP connectors of Claude Code from one window."></a>
-<a href="https://github.com/Howlks/specialist-agent"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/card-specialist-context.svg" width="49%" alt="Specialist Context: takes what the task does not use out of your AI's context. Measures the token cost, applies profiles and loads skills on demand."></a>
+<p align="right">
+<img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=PROFILE+VIEWS" height="28" alt="Profile views">
+<a href="https://github.com/HerbertJulio"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/replay-en.svg" height="28" title="Replay the animations" alt="Replay the animations"></a>
+<a href="README.pt-BR.md"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/lang-en.svg" height="28" title="Ver em português" alt="Language: English. Ver em português"></a>
 </p>
 
-<img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/sky.svg" width="100%" alt="My GitHub contributions over the last twelve months, drawn as a round sky with one point per day, with my longest and current streaks. Redrawn every day.">
+<p><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/hero-en.svg" width="100%" alt="Herbert Cotta, front-end and AI engineer in Rio de Janeiro. Micro-frontends and AI agents, in TypeScript. A terminal agent reads the profile: contributions, the last 30 days, current projects and achievements."></p>
 
-<img src="assets/stack.svg" width="100%" alt="Toolbox. Languages and styling: HTML5, CSS, JavaScript, TypeScript, Sass, Tailwind CSS. Frameworks and libraries: React, React Native, Next.js, Vue.js, Angular, TanStack Query, Storybook, GraphQL. Build: Vite, Webpack, Module Federation. Backend: Node.js, Express, C#, ASP.NET. Databases: PostgreSQL, MySQL, SQL Server, MongoDB. Testing: Vitest, Jest, Cypress. DevOps and cloud: Docker, AWS, GitHub Actions, Jenkins, SonarQube. Observability: Grafana, Sentry.">
+<p><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/about-en.svg" width="100%" alt="About: 10+ years building micro-frontend platforms, now AI engineering with agents, RAG and MCP. React, TypeScript, Vue and Next.js, joined with Module Federation and served from the edge. Engineering Jedi Master, Azion Partner Awards 2024."></p>
+
+<p><a href="https://specialistagent.com.br"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/card-specialist-agent-en.svg" width="49%" alt="Specialist Agent: your AI's package manager. Install, update and switch off the skills, plugins, mods and MCP connectors of Claude Code from one window."></a> <a href="https://github.com/Howlks/specialist-agent"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/card-specialist-context-en.svg" width="49%" alt="Specialist Context: takes what the task does not use out of your AI's context. Measures the token cost, applies profiles and loads skills on demand."></a></p>
+
+<p><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/sky-en.svg" width="100%" alt="My GitHub contributions over the last twelve months, drawn as a round sky with one point per day, with my longest and current streaks. Redrawn every day."></p>
+
+<p><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/toolbox-en.svg" width="100%" alt="Toolbox: HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue, Angular and GraphQL; AI with Claude, Gemini, Mistral, Ollama, LangChain, LangGraph, MCP, RAG and evals; Vite, Webpack and Module Federation; Node.js and ASP.NET; PostgreSQL and MongoDB; Vitest, Jest and Cypress; Docker, AWS and GitHub Actions; Grafana and Sentry."></p>
 
 <p>
 <a href="https://www.linkedin.com/in/herbertcotta/"><img src="assets/link-linkedin.svg" height="40" alt="LinkedIn"></a>&nbsp;
@@ -19,13 +20,3 @@ These days I build open-source tools for AI coding assistants under the name [Ho
 <a href="https://howlks.com"><img src="assets/link-howlks.svg" height="40" alt="howlks.com"></a>&nbsp;
 <a href="https://specialistagent.com.br"><img src="assets/link-specialist-agent.svg" height="40" alt="Specialist Agent: specialistagent.com.br"></a>
 </p>
-
-<details>
-<summary>Em português</summary>
-<br>
-
-Sou engenheiro front-end sênior no Rio de Janeiro, com mais de 8 anos de estrada. A maior parte desse tempo foi em plataformas de micro-frontends: apps em React, TypeScript e Vue unidos com Module Federation, entregues na edge, afinados para desempenho e acompanhados no Grafana e no Sentry. Em 2024 recebi o título de Engineering Jedi Master no Azion Partner Awards.
-
-Hoje construo ferramentas de código aberto para assistentes de programação com IA, com o nome [Howlks](https://howlks.com): o [Specialist Agent](https://specialistagent.com.br), gerenciador de pacotes da sua IA, e o [Specialist Context](https://github.com/Howlks/specialist-agent), que tira do contexto o que a tarefa não usa.
-
-</details>

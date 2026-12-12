@@ -1,4 +1,4 @@
-# Redraws the contribution sky and the project cards every day and keeps them
+# Redraws the README pictures every day (English and Portuguese) and keeps them
 # on the `output` branch, so `main` only changes when a person changes it.
 name: Refresh profile · Atualizar perfil
 
@@ -9,7 +9,12 @@ on:
   push:
     paths:
       - scripts/refresh.mjs
+      - scripts/page.mjs
+      - scripts/creatures.mjs
       - scripts/kit.mjs
+      - scripts/mona-widths.json
+      - assets/stack.svg
+      - assets/stack-pt.svg
       - scripts/fonts/**
       - .github/workflows/refresh.yml
 
@@ -22,7 +27,7 @@ concurrency:
 
 jobs:
   refresh:
-    name: Draw sky and cards · Desenhar céu e cartões
+    name: Draw the page · Desenhar a página
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
