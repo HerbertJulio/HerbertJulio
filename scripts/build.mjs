@@ -376,6 +376,56 @@ ${parts.join('\n')}
   return svgDocument({ width: W, height: H, title: 'Toolbox', desc: `${list}.`, css, body });
 }
 
+/* ------------------------------------------------------------------ */
+/* Contact buttons: a small engraved mark and a word, with a point of  */
+/* light going round the edge like the rete going round the plate.     */
+/* ------------------------------------------------------------------ */
+
+// Each mark is drawn in a 20 px box centred on (24, 24).
+const MARKS = {
+  linkedin: `<rect x="15" y="15" width="18" height="18" rx="3.6" fill="${C.brass}"/>
+<circle cx="19.5" cy="19.4" r="1.55" fill="${C.deep}"/><rect x="18.2" y="22" width="2.6" height="7.4" rx=".4" fill="${C.deep}"/>
+<path d="M22.7 22h2.5v1.1c.5-.8 1.4-1.3 2.5-1.3 2 0 2.9 1.2 2.9 3.3v4.3H28v-3.9c0-1-.3-1.7-1.3-1.7s-1.5.8-1.5 1.8v3.8h-2.5Z" fill="${C.deep}"/>`,
+  email: `<rect x="14.8" y="17.4" width="18.4" height="13.2" rx="2.2" fill="none" stroke="${C.brass}" stroke-width="1.6"/>
+<path d="M15.8 18.6 24 24.8l8.2-6.2" fill="none" stroke="${C.brass}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  howlks: `<rect x="15" y="15" width="18" height="18" rx="4.6" fill="none" stroke="${C.brass}" stroke-width="1.4"/>
+<path d="M20.4 19.6v8.8M27.6 19.6v8.8M20.4 24h7.2" stroke="${C.brass}" stroke-width="2" stroke-linecap="round"/>`,
+  // The Specialist Agent cube, in three bronzes instead of its oranges.
+  specialist: `<g transform="translate(24 24.4) scale(.36) translate(-32 -37.9)" stroke-linejoin="round" stroke-width="2.4">
+<polygon points="32,13 54,25.7 32,38.4 10,25.7" fill="${C.brass}" stroke="${C.brass}"/>
+<polygon points="10,25.7 32,38.4 32,62.8 10,50.1" fill="${C.bronze}" stroke="${C.bronze}"/>
+<polygon points="32,38.4 54,25.7 54,50.1 32,62.8" fill="${C.umber}" stroke="${C.umber}"/>
+<polygon points="10,31.9 32,44.6 32,48.8 10,36.1" fill="#F6D7AE" stroke="none"/><polygon points="32,44.6 54,31.9 54,36.1 32,48.8" fill="#E2BE92" stroke="none"/>
+<polygon points="10,39.3 32,52 32,56.2 10,43.5" fill="#F6D7AE" stroke="none"/><polygon points="32,52 54,39.3 54,43.5 32,56.2" fill="#E2BE92" stroke="none"/></g>`,
+};
+
+const LINKS = [
+  { file: 'link-linkedin.svg', label: 'LinkedIn', mark: 'linkedin' },
+  { file: 'link-email.svg', label: 'Email', mark: 'email' },
+  { file: 'link-howlks.svg', label: 'howlks.com', mark: 'howlks' },
+  { file: 'link-specialist-agent.svg', label: 'Specialist Agent', mark: 'specialist' },
+];
+
+function contact({ label, mark }, index) {
+  const H = 48;
+  const FONT = 15.5;
+  const W = Math.round(50 + monoWidth(label, FONT, 0.6) + 22);
+  const edge = `M24 1.5H${W - 24}A22.5 22.5 0 0 1 ${W - 24} 46.5H24A22.5 22.5 0 0 1 24 1.5Z`;
+  const body = `<defs><clipPath id="pill"><rect width="${W}" height="${H}" rx="24"/></clipPath></defs>
+<g clip-path="url(#pill)"><rect width="${W}" height="${H}" fill="${C.night}"/></g>
+<path d="${edge}" fill="none" stroke="${C.bronze}" stroke-opacity=".5" stroke-width="1"/>
+<path d="${edge}" fill="none" stroke="${C.brass}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="orbit" style="animation-delay:-${index * 1.9}s"/>
+<circle cx="24" cy="24" r="17" fill="${C.deep}" stroke="${C.bronze}" stroke-opacity=".55" stroke-width="1"/>
+${MARKS[mark]}
+<text x="50" y="24.5" class="label">${esc(label)}</text>`;
+  const css = `
+.label{font-family:${MONO};font-weight:500;font-size:${FONT}px;letter-spacing:.6px;fill:${C.silver};dominant-baseline:central}
+.orbit{stroke-dasharray:7 93;animation:orbit 8s linear infinite}
+@keyframes orbit{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}`;
+  return svgDocument({ width: W, height: H, title: label, desc: label, css, body, fonts: ['mono500'] });
+}
+
 writeFileSync(new URL('hero.svg', out), hero());
 writeFileSync(new URL('stack.svg', out), stack());
-console.log('assets/hero.svg and assets/stack.svg written');
+LINKS.forEach((link, i) => writeFileSync(new URL(link.file, out), contact(link, i)));
+console.log(`assets/hero.svg, assets/stack.svg and ${LINKS.length} contact buttons written`);

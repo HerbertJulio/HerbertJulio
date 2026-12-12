@@ -13,7 +13,12 @@ These days I build open-source tools for AI coding assistants under the name [Ho
 
 <img src="assets/stack.svg" width="100%" alt="Toolbox. Languages and styling: HTML5, CSS, JavaScript, TypeScript, Sass, Tailwind CSS. Frameworks and libraries: React, React Native, Next.js, Vue.js, Angular, TanStack Query, Storybook, GraphQL. Build: Vite, Webpack, Module Federation. Backend: Node.js, Express, C#, ASP.NET. Databases: PostgreSQL, MySQL, SQL Server, MongoDB. Testing: Vitest, Jest, Cypress. DevOps and cloud: Docker, AWS, GitHub Actions, Jenkins, SonarQube. Observability: Grafana, Sentry.">
 
-[LinkedIn](https://www.linkedin.com/in/herbertcotta/) · [hvcotta@gmail.com](mailto:hvcotta@gmail.com) · [howlks.com](https://howlks.com) · [specialistagent.com.br](https://specialistagent.com.br)
+<p>
+<a href="https://www.linkedin.com/in/herbertcotta/"><img src="assets/link-linkedin.svg" height="40" alt="LinkedIn"></a>&nbsp;
+<a href="mailto:hvcotta@gmail.com"><img src="assets/link-email.svg" height="40" alt="Email: hvcotta@gmail.com"></a>&nbsp;
+<a href="https://howlks.com"><img src="assets/link-howlks.svg" height="40" alt="howlks.com"></a>&nbsp;
+<a href="https://specialistagent.com.br"><img src="assets/link-specialist-agent.svg" height="40" alt="Specialist Agent: specialistagent.com.br"></a>
+</p>
 
 <details>
 <summary>Em português</summary>

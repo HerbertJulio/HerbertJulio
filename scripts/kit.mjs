@@ -18,20 +18,21 @@ export const C = {
 
 const fontFile = (name) => readFileSync(new URL(`./fonts/${name}`, import.meta.url)).toString('base64');
 
-let faces;
+const FACES = {
+  serif: ['HC Caslon', 400, 'caslon-display-400.woff2'],
+  mono: ['HC Mono', 400, 'plex-mono-400.woff2'],
+  mono500: ['HC Mono', 500, 'plex-mono-500.woff2'],
+};
+export const ALL_FONTS = Object.keys(FACES);
+
 // Fonts are embedded as data URIs: an SVG shown through <img> cannot load anything else.
-export function fontFaces() {
-  faces ??= [
-    ['HC Caslon', 400, 'caslon-display-400.woff2'],
-    ['HC Mono', 400, 'plex-mono-400.woff2'],
-    ['HC Mono', 500, 'plex-mono-500.woff2'],
-  ]
-    .map(
-      ([family, weight, file]) =>
-        `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${fontFile(file)}) format('woff2');}`,
-    )
+export function fontFaces(keys = ALL_FONTS) {
+  return keys
+    .map((key) => {
+      const [family, weight, file] = FACES[key];
+      return `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${fontFile(file)}) format('woff2');}`;
+    })
     .join('');
-  return faces;
 }
 
 export const SERIF = `'HC Caslon','Libre Caslon Display',Georgia,serif`;
@@ -66,11 +67,11 @@ export function rng(seed) {
 // Approximate advance width of IBM Plex Mono: every glyph is 0.6 em.
 export const monoWidth = (text, size, tracking = 0) => text.length * size * 0.6 + Math.max(0, text.length - 1) * tracking;
 
-export function svgDocument({ width, height, title, desc, css = '', body }) {
+export function svgDocument({ width, height, title, desc, css = '', body, fonts = ALL_FONTS }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title>
 <desc id="d">${esc(desc)}</desc>
-<style>${fontFaces()}${css}
+<style>${fontFaces(fonts)}${css}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
 ${body}
 </svg>
