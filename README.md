@@ -3,7 +3,7 @@
 <a href="https://github.com/HerbertJulio"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/replay.svg" height="28" title="Replay the animations" alt="Replay the animations"></a>
 </p>
 
-<p><picture><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/hero-duo.svg" width="100%" alt="Herbert Cotta, front-end and AI engineer in Rio de Janeiro. Micro-frontends and AI agents, in TypeScript. A terminal agent reads the profile: contributions, the last 30 days, current projects and achievements."></picture></p>
+<p><picture><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/hero-duo.svg" width="100%" alt="Herbert Cotta, senior full-stack and AI engineer in Rio de Janeiro. Micro-frontends and AI agents, in TypeScript. A terminal agent reads the profile: contributions, the last 30 days, current projects and achievements."></picture></p>
 
 <p><picture><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/about-duo.svg" width="100%" alt="About: 10+ years building micro-frontend platforms, now AI engineering with agents, RAG and MCP. React, TypeScript, Vue and Next.js, joined with Module Federation and served from the edge. Engineering Jedi Master, Azion Partner Awards 2024."></picture></p>
 

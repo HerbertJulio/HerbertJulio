@@ -52,16 +52,16 @@ function lastDays() {
 /* ---------------- words ---------------- */
 const words = () => ({
   en: {
-    eyebrow: 'FRONT-END + AI ENGINEER · RIO DE JANEIRO',
+    eyebrow: 'SENIOR FULL-STACK + AI ENGINEER · RIO DE JANEIRO',
     sub: 'Micro-frontends and AI agents, in TypeScript.', subKey: 'AI agents',
     chips: ['Module Federation', 'Edge', 'LLM', 'RAG', 'MCP', '10+ years'],
     blocks: [
       ['analyze github.com/HerbertJulio', [['contributions', `${cal.totalContributions.toLocaleString('en-US')} in the last year`], ['longest streak', `${longest} days`], ['busiest day', `${busiest.contributionCount} on ${bdate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`], ['last 30 days', `${recent.sum.toLocaleString('en-US')} contributions, ${recent.active} active days`]]],
-      ['whoami', [['role', 'front-end + AI engineer'], ['city', 'Rio de Janeiro'], ['front-end', 'micro-frontends, edge, metrics'], ['ai', 'LLM agents, RAG, MCP servers'], ['award', 'Engineering Jedi Master, 2024']]],
+      ['whoami', [['role', 'senior full-stack + AI engineer'], ['city', 'Rio de Janeiro'], ['front-end', 'micro-frontends, edge, metrics'], ['ai', 'LLM agents, RAG, MCP servers'], ['award', 'Engineering Jedi Master, 2024']]],
       ['ls ~/building', [['specialist-agent', vAgent ? `v${vAgent} · AI package manager` : 'AI package manager'], ['specialist-context', vContext ? `v${vContext} · context controller` : 'context controller'], ['howlks.com', 'software and AI studio'], ['status', 'shipping every day']]],
       ['gh achievements', [['pull shark', 'x4 · gold'], ['pair extraordinaire', 'x4 · gold'], ['starstruck', 'a repo people starred'], ['yolo', 'merged without a review'], ['quickdraw', 'closed one in 5 minutes']]],
     ],
-    readme: ['# Herbert Cotta', 'Front-end + AI engineer · 10+ years', 'React · TypeScript · Vue · Next.js', 'Module Federation, served from the edge', 'LLM agents, RAG and MCP servers', 'Engineering Jedi Master · Azion 2024'],
+    readme: ['# Herbert Cotta', 'Senior full-stack + AI engineer · 10+ years', 'React · TypeScript · Vue · Next.js', 'Module Federation, served from the edge', 'LLM agents, RAG and MCP servers', 'Engineering Jedi Master · Azion 2024'],
     keys: { 1: ['10+ years'], 2: ['React', 'TypeScript', 'Vue', 'Next.js'], 3: ['Module Federation', 'edge'], 4: ['LLM', 'RAG', 'MCP'], 5: ['Engineering Jedi Master'] },
     cards: [
       ['APP · NPM', 'Specialist Agent', ["Your AI's package manager:", 'skills, plugins, mods and', 'MCP connectors in one window.'], vAgent],
@@ -71,25 +71,25 @@ const words = () => ({
     actRight: 'last 12 months',
     legend: [`${cal.totalContributions.toLocaleString('en-US')}`, ' contributions · ', `${longest}`, '-day streak · ', `busiest day ${busiest.contributionCount}`, ` on ${bdate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`],
     decTitle: 'last-30-days.diff', decRight: `${shortEn(recent.from)} – ${shortEn(recent.to)}`, dec: [[recent.sum.toLocaleString('en-US'), 'contributions'], [`${recent.active}/30`, 'active days'], [recent.best.toLocaleString('en-US'), 'best day']], week: (iso) => `week of ${shortEn(iso)}`,
-    aria: 'Herbert Cotta, front-end and AI engineer. A team of named cursors builds the header while a terminal agent reads the profile.',
+    aria: 'Herbert Cotta, senior full-stack and AI engineer. A team of named cursors builds the header while a terminal agent reads the profile.',
     about: {
       title: 'about.md', eyebrow: 'ABOUT', st: ['10+ years building', 'micro-frontend platforms.'], st2: ['Now AI engineering:', 'agents, RAG and MCP.'],
       award: ['Engineering Jedi Master', ' · Azion Partner Awards 2024'],
-      facts: [['role', 'front-end + AI engineer'], ['based in', 'Rio de Janeiro, Brasil'], ['stack', 'React · TypeScript · Vue · Next.js'], ['glue', 'Module Federation'], ['served', 'from the edge'], ['tuned for', 'performance'], ['watched in', 'Grafana · Sentry'], ['ai', 'LLM agents · RAG · MCP · evals'], ['building', 'Specialist Agent · Specialist Context']],
-      aria: 'About Herbert Cotta: front-end and AI engineer in Rio de Janeiro, 10+ years on micro-frontend platforms, now building LLM agents, RAG and MCP tools at Howlks.',
+      facts: [['role', 'senior full-stack + AI engineer'], ['based in', 'Rio de Janeiro, Brasil'], ['stack', 'React · TypeScript · Vue · Next.js'], ['glue', 'Module Federation'], ['served', 'from the edge'], ['tuned for', 'performance'], ['watched in', 'Grafana · Sentry'], ['ai', 'LLM agents · RAG · MCP · evals'], ['building', 'Specialist Agent · Specialist Context']],
+      aria: 'About Herbert Cotta: senior full-stack and AI engineer in Rio de Janeiro, 10+ years on micro-frontend platforms, now building LLM agents, RAG and MCP tools at Howlks.',
     },
   },
   pt: {
-    eyebrow: 'ENGENHEIRO FRONT-END + IA · RIO DE JANEIRO',
+    eyebrow: 'ENGENHEIRO FULL-STACK SÊNIOR + IA · RIO DE JANEIRO',
     sub: 'Micro-frontends e agentes de IA em TypeScript.', subKey: 'agentes de IA',
     chips: ['Module Federation', 'Edge', 'LLM', 'RAG', 'MCP', '10+ anos'],
     blocks: [
       ['analyze github.com/HerbertJulio', [['contribuições', `${cal.totalContributions.toLocaleString('pt-BR')} no último ano`], ['maior sequência', `${longest} dias`], ['dia mais forte', `${busiest.contributionCount} em ${bdate.getUTCDate()} de ${MONTH_PT[bdate.getUTCMonth()]}`], ['últimos 30 dias', `${recent.sum.toLocaleString('pt-BR')} contribuições, ${recent.active} dias ativos`]]],
-      ['whoami', [['cargo', 'engenheiro front-end + IA'], ['cidade', 'Rio de Janeiro'], ['front-end', 'micro-frontends, edge, métricas'], ['ia', 'agentes LLM, RAG, servidores MCP'], ['prêmio', 'Engineering Jedi Master, 2024']]],
+      ['whoami', [['cargo', 'engenheiro full-stack sênior + IA'], ['cidade', 'Rio de Janeiro'], ['front-end', 'micro-frontends, edge, métricas'], ['ia', 'agentes LLM, RAG, servidores MCP'], ['prêmio', 'Engineering Jedi Master, 2024']]],
       ['ls ~/building', [['specialist-agent', vAgent ? `v${vAgent} · pacotes para IA` : 'pacotes para IA'], ['specialist-context', vContext ? `v${vContext} · controle de contexto` : 'controle de contexto'], ['howlks.com', 'estúdio de software e IA'], ['status', 'entregando todo dia']]],
       ['gh achievements', [['pull shark', 'x4 · ouro'], ['pair extraordinaire', 'x4 · ouro'], ['starstruck', 'um repo com estrelas'], ['yolo', 'mesclou sem revisão'], ['quickdraw', 'fechou um em 5 minutos']]],
     ],
-    readme: ['# Herbert Cotta', 'Engenheiro front-end + IA · 10+ anos', 'React · TypeScript · Vue · Next.js', 'Module Federation, servido na edge', 'Agentes LLM, RAG e servidores MCP', 'Engineering Jedi Master · Azion 2024'],
+    readme: ['# Herbert Cotta', 'Engenheiro full-stack sênior + IA · 10+ anos', 'React · TypeScript · Vue · Next.js', 'Module Federation, servido na edge', 'Agentes LLM, RAG e servidores MCP', 'Engineering Jedi Master · Azion 2024'],
     keys: { 1: ['10+ anos'], 2: ['React', 'TypeScript', 'Vue', 'Next.js'], 3: ['Module Federation', 'edge'], 4: ['LLM', 'RAG', 'MCP'], 5: ['Engineering Jedi Master'] },
     cards: [
       ['APP · NPM', 'Specialist Agent', ['O gerenciador de pacotes', 'da sua IA: skills, plugins,', 'mods e conectores MCP.'], vAgent],
@@ -99,12 +99,12 @@ const words = () => ({
     actRight: 'últimos 12 meses',
     legend: [`${cal.totalContributions.toLocaleString('pt-BR')}`, ' contribuições · ', `${longest}`, ' dias seguidos · ', `pico: ${busiest.contributionCount}`, ` em ${bdate.getUTCDate()} ${MONTH_PT[bdate.getUTCMonth()]}`],
     decTitle: 'ultimos-30-dias.diff', decRight: `${shortPt(recent.from)} – ${shortPt(recent.to)}`, dec: [[recent.sum.toLocaleString('pt-BR'), 'contribuições'], [`${recent.active}/30`, 'dias ativos'], [recent.best.toLocaleString('pt-BR'), 'melhor dia']], week: (iso) => `semana de ${shortPt(iso)}`,
-    aria: 'Herbert Cotta, engenheiro front-end e de IA. Uma equipe de cursores com nomes monta o cabeçalho enquanto um agente de terminal lê o perfil.',
+    aria: 'Herbert Cotta, engenheiro full-stack sênior e de IA. Uma equipe de cursores com nomes monta o cabeçalho enquanto um agente de terminal lê o perfil.',
     about: {
       title: 'sobre.md', eyebrow: 'SOBRE', st: ['10+ anos construindo', 'plataformas micro-frontend.'], st2: ['Agora engenharia de IA:', 'agentes, RAG e MCP.'],
       award: ['Engineering Jedi Master', ' · Azion Partner Awards 2024'],
-      facts: [['cargo', 'engenheiro front-end + IA'], ['mora em', 'Rio de Janeiro, Brasil'], ['stack', 'React · TypeScript · Vue · Next.js'], ['cola', 'Module Federation'], ['servido', 'na edge'], ['afinado', 'para performance'], ['observado', 'Grafana · Sentry'], ['ia', 'agentes LLM · RAG · MCP · evals'], ['construindo', 'Specialist Agent · Specialist Context']],
-      aria: 'Sobre Herbert Cotta: engenheiro front-end e de IA no Rio de Janeiro, 10+ anos em plataformas micro-frontend, hoje construindo agentes LLM, RAG e ferramentas MCP na Howlks.',
+      facts: [['cargo', 'engenheiro full-stack sênior + IA'], ['mora em', 'Rio de Janeiro, Brasil'], ['stack', 'React · TypeScript · Vue · Next.js'], ['cola', 'Module Federation'], ['servido', 'na edge'], ['afinado', 'para performance'], ['observado', 'Grafana · Sentry'], ['ia', 'agentes LLM · RAG · MCP · evals'], ['construindo', 'Specialist Agent · Specialist Context']],
+      aria: 'Sobre Herbert Cotta: engenheiro full-stack sênior e de IA no Rio de Janeiro, 10+ anos em plataformas micro-frontend, hoje construindo agentes LLM, RAG e ferramentas MCP na Howlks.',
     },
   },
 });
