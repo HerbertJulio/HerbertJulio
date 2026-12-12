@@ -1,0 +1,16 @@
+{
+  "name": "herbertjulio-profile",
+  "private": true,
+  "type": "module",
+  "description": "Builds the pictures of the GitHub profile README.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "refresh": "node scripts/refresh.mjs dist"
+  },
+  "devDependencies": {
+    "simple-icons": "16.40.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
