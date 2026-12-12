@@ -1,9 +1,11 @@
-// Builds the pictures that change: the contribution sky and the two project cards.
+// Builds the pictures that change every day: the contribution sky and the two project cards,
+// then hands them to page.mjs, which draws the whole README page in English and Portuguese.
 // Usage: node scripts/refresh.mjs <out-dir>
 // Needs GITHUB_TOKEN (any token that can read public data). PROFILE_LOGIN defaults to HerbertJulio.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { C, SERIF, MONO, esc, r2, polar, svgDocument } from './kit.mjs';
+import { drawPage } from './page.mjs';
 
 const outDir = resolve(process.argv[2] ?? 'dist');
 const login = process.env.PROFILE_LOGIN || 'HerbertJulio';
@@ -25,7 +27,7 @@ async function calendar() {
   const body = await res.json();
   if (!res.ok || body.errors) throw new Error(`GitHub GraphQL failed: ${res.status} ${JSON.stringify(body.errors ?? body)}`);
   const cal = body.data.user.contributionsCollection.contributionCalendar;
-  return { total: cal.totalContributions, days: cal.weeks.flatMap((w) => w.contributionDays) };
+  return { total: cal.totalContributions, weeks: cal.weeks, days: cal.weeks.flatMap((w) => w.contributionDays) };
 }
 
 function stats(days) {
@@ -72,7 +74,7 @@ function sky({ total, days }, updated) {
   const s = stats(days);
   const parts = [];
   const N = days.length;
-  const WAVE = 9; // seconds for the light to go round the year
+  const WAVE = 5; // seconds for the light to go round the year, once
 
   // Scale ring: one tick per week, a longer one where a month starts.
   parts.push(`<circle cx="${DX}" cy="${DY}" r="${RS}" fill="none" stroke="${C.bronze}" stroke-width="1.1"/>`);
@@ -98,7 +100,7 @@ function sky({ total, days }, updated) {
   days.forEach((d, i) => {
     const r = R0 + d.weekday * STEP;
     const [x, y] = polar(DX, DY, r, angleOf(i));
-    const delay = r2(-WAVE + (i / N) * WAVE);
+    const delay = r2(0.3 + (i / N) * WAVE);
     const anim = `style="animation-delay:${delay}s"`;
     switch (d.contributionLevel) {
       case 'NONE':
@@ -114,7 +116,7 @@ function sky({ total, days }, updated) {
         marks.push(`<path d="${sparkle(x, y, 4.6)}" fill="${C.brass}" class="p" ${anim}/>`);
         break;
       default:
-        marks.push(`<circle cx="${x}" cy="${y}" r="7" fill="${C.bronze}" fill-opacity=".16"/><path d="${sparkle(x, y, 6.6)}" fill="#F6D7AE" class="p" ${anim}/>`);
+        marks.push(`<circle cx="${x}" cy="${y}" r="7" fill="${C.bronze}" fill-opacity=".16"/><path d="${sparkle(x, y, 6.6)}" fill="#FFFFFF" class="p" ${anim}/>`);
     }
   });
   parts.push(`<g>${marks.join('')}</g>`);
@@ -148,21 +150,21 @@ function sky({ total, days }, updated) {
 
   const css = `
 .month{font-family:${MONO};font-size:11px;letter-spacing:1.5px;fill:${C.bronze};text-anchor:middle;dominant-baseline:central}
-.total{font-family:${SERIF};font-size:56px;fill:${C.brass};text-anchor:middle}
+.total{font-family:${SERIF};font-weight:620;letter-spacing:-.02em;font-size:56px;fill:${C.brass};text-anchor:middle}
 .cap{font-family:${MONO};font-weight:500;font-size:10.5px;letter-spacing:3px;fill:${C.mist};text-anchor:middle}
-.title{font-family:${SERIF};font-size:40px;fill:${C.brass}}
+.title{font-family:${SERIF};font-weight:620;letter-spacing:-.02em;font-size:40px;fill:${C.brass}}
 .note{font-family:${MONO};font-size:16px;fill:${C.mist}}
 .label{font-family:${MONO};font-weight:500;font-size:13px;letter-spacing:3px;fill:${C.bronze}}
-.value{font-family:${SERIF};font-size:42px;fill:${C.silver}}
+.value{font-family:${SERIF};font-weight:620;letter-spacing:-.02em;font-size:42px;fill:${C.silver}}
 .sub{font-family:${MONO};font-size:15px;fill:${C.mist}}
 .stamp{font-family:${MONO};font-size:12px;letter-spacing:3px;fill:${C.mist};fill-opacity:.55}
-.p{transform-box:fill-box;transform-origin:center;animation:wave ${WAVE}s linear infinite}
-.today{animation:blink 2.4s ease-in-out infinite}
-@keyframes wave{0%,12%,100%{opacity:.62;transform:scale(1)}3%{opacity:1;transform:scale(1.7)}}
+.p{opacity:.9;animation:wave 1.1s ease-out both}
+.today{animation:blink 1.2s ease-in-out ${WAVE + 0.3}s 3}
+@keyframes wave{0%{opacity:.15}30%{opacity:1}100%{opacity:.9}}
 @keyframes blink{50%{opacity:.35}}`;
 
   const body = `<defs><clipPath id="card"><rect width="${W}" height="${H}" rx="20"/></clipPath>
-<radialGradient id="glow" cx="${DX}" cy="${DY}" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#11274A"/><stop offset=".6" stop-color="${C.night}"/><stop offset="1" stop-color="#081221"/></radialGradient></defs>
+<radialGradient id="glow" cx="${DX}" cy="${DY}" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1A1A1E"/><stop offset=".6" stop-color="${C.night}"/><stop offset="1" stop-color="#070708"/></radialGradient></defs>
 <g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="url(#glow)"/>
 ${parts.join('\n')}
 </g>`;
@@ -244,12 +246,12 @@ function card(p, version) {
 
   const css = `
 .kind{font-family:${MONO};font-weight:500;font-size:13px;letter-spacing:3px;fill:${C.bronze}}
-.name{font-family:${SERIF};font-size:46px;fill:${C.brass}}
+.name{font-family:${SERIF};font-weight:620;letter-spacing:-.02em;font-size:46px;fill:${C.brass}}
 .text{font-family:${MONO};font-size:17.5px;fill:${C.silver}}
 .meta{font-family:${MONO};font-size:14.5px;fill:${C.mist};dominant-baseline:central}
 .link{font-family:${MONO};font-size:14.5px;fill:${C.brass};text-anchor:end;dominant-baseline:central}
 .frame{stroke-dasharray:${per};animation:frame 2.2s cubic-bezier(.6,.1,.3,1) both}
-.live{animation:blink 2.4s ease-in-out infinite}
+.live{animation:blink 1.6s ease-in-out 1s 3}
 @keyframes frame{from{stroke-dashoffset:${per}}}
 @keyframes blink{50%{opacity:.25}}`;
 
@@ -264,9 +266,17 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const updated = new Date().toISOString().slice(0, 10);
   const cal = await calendar();
-  writeFileSync(resolve(outDir, 'sky.svg'), sky(cal, updated));
-  for (const p of PROJECTS) writeFileSync(resolve(outDir, p.file), card(p, await npmVersion(p.npm)));
-  console.log(`wrote sky.svg and ${PROJECTS.length} cards to ${outDir} (${cal.total} contributions)`);
+  const versions = { agent: await npmVersion('specialist-agent'), context: await npmVersion('specialist-context') };
+  const inputs = { 'sky.svg': sky(cal, updated) };
+  PROJECTS.forEach((p, i) => { inputs[p.file] = card(p, i === 0 ? versions.agent : versions.context); });
+  const repo = (f) => readFileSync(new URL(`../assets/${f}`, import.meta.url), 'utf8');
+  inputs['stack.svg'] = repo('stack.svg');
+  inputs['stack-pt.svg'] = repo('stack-pt.svg');
+  // The plain pictures stay under their old names, for any README that still points at them.
+  for (const [file, svg] of Object.entries(inputs)) if (!file.startsWith('stack')) writeFileSync(resolve(outDir, file), svg);
+  const report = drawPage({ calendar: { totalContributions: cal.total, weeks: cal.weeks }, versions, inputs }, outDir);
+  console.log(`wrote the page to ${outDir} (${cal.total} contributions)`);
+  for (const line of report) console.log(`  ${line}`);
 }
 
 await main();

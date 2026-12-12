@@ -1,43 +1,42 @@
 // Shared pieces for every SVG on the profile: palette, fonts, small helpers.
 import { readFileSync } from 'node:fs';
 
-// Ravenclaw palette: night navy and bronze, with silver text.
+// Howlks palette: near-black surfaces, copper accent, zinc text.
 export const C = {
-  night: '#0A1628',
-  deep: '#0F2240',
-  ink: '#132A4D',
-  faint: '#1D3A63',
-  blue: '#2B5EA7',
-  sky: '#4A7FCF',
-  bronze: '#CD7F32',
-  brass: '#E8B27A',
-  umber: '#8A5523',
-  silver: '#C0C7D6',
-  mist: '#8D99B3',
+  night: '#0B0B0C',
+  deep: '#141416',
+  ink: '#1C1C1F',
+  faint: '#2A2A2F',
+  blue: '#3A3A40',
+  sky: '#8A8A92',
+  bronze: '#E8894A',
+  brass: '#F4F4F5',
+  umber: '#9C5528',
+  silver: '#E4E4E7',
+  mist: '#A1A1A8',
 };
 
 const fontFile = (name) => readFileSync(new URL(`./fonts/${name}`, import.meta.url)).toString('base64');
 
+// Two variable fonts cover every weight: Mona Sans for display text, Geist Mono for the rest.
 const FACES = {
-  serif: ['HC Caslon', 400, 'caslon-display-400.woff2'],
-  mono: ['HC Mono', 400, 'plex-mono-400.woff2'],
-  mono500: ['HC Mono', 500, 'plex-mono-500.woff2'],
+  serif: ['HK Sans', '200 900', 'mona-sans.woff2'],
+  mono: ['HK Mono', '100 900', 'geist-mono.woff2'],
 };
-export const ALL_FONTS = Object.keys(FACES);
+FACES.mono500 = FACES.mono;
+export const ALL_FONTS = ['serif', 'mono'];
 
 // Fonts are embedded as data URIs: an SVG shown through <img> cannot load anything else.
 export function fontFaces(keys = ALL_FONTS) {
-  return keys
-    .map((key) => {
-      const [family, weight, file] = FACES[key];
-      return `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${fontFile(file)}) format('woff2');}`;
-    })
+  const files = [...new Set(keys.map((key) => FACES[key]))];
+  return files
+    .map(([family, weight, file]) => `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${fontFile(file)}) format('woff2');}`)
     .join('');
 }
 
-export const SERIF = `'HC Caslon','Libre Caslon Display',Georgia,serif`;
-export const MONO = `'HC Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace`;
-
+// SERIF keeps its name for the display face, which is now a sans.
+export const SERIF = `'HK Sans','Mona Sans',system-ui,sans-serif`;
+export const MONO = `'HK Mono','Geist Mono',ui-monospace,Menlo,Consolas,monospace`;
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -64,7 +63,7 @@ export function rng(seed) {
   };
 }
 
-// Approximate advance width of IBM Plex Mono: every glyph is 0.6 em.
+// Advance width of Geist Mono: every glyph is 0.6 em.
 export const monoWidth = (text, size, tracking = 0) => text.length * size * 0.6 + Math.max(0, text.length - 1) * tracking;
 
 export function svgDocument({ width, height, title, desc, css = '', body, fonts = ALL_FONTS }) {
