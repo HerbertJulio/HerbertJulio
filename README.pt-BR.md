@@ -1,5 +1,5 @@
 <p align="right">
-<picture><img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=VISITAS" height="28" alt="Visitas ao perfil"></picture>
+<picture><img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=%F0%9F%91%81" height="28" alt="Visitas ao perfil"></picture>
 <a href="README.pt-BR.md"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/replay-pt.svg" height="28" title="Rever as animações" alt="Rever as animações"></a>
 <a href="https://github.com/HerbertJulio"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/lang-pt.svg" height="28" title="Read in English" alt="Idioma: português. Read in English"></a>
 </p>
