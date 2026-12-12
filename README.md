@@ -1,5 +1,5 @@
 <p align="right">
-<picture><img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=%F0%9F%91%81" height="28" alt="Profile views"></picture>
+<picture><img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=PROFILE+VIEWS" height="28" alt="Profile views"></picture>
 <a href="https://github.com/HerbertJulio"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/replay.svg" height="28" title="Replay the animations" alt="Replay the animations"></a>
 </p>
 
