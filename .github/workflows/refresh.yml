@@ -10,7 +10,6 @@ on:
     paths:
       - scripts/refresh.mjs
       - scripts/page.mjs
-      - scripts/creatures.mjs
       - scripts/kit.mjs
       - scripts/mona-widths.json
       - assets/stack.svg
