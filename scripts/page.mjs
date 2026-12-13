@@ -595,11 +595,36 @@ function page(lang) {
 }
 
 /* ---------------- the toolbar above the page (on GitHub, links) ---------------- */
+// Both toolbar pieces are 20 px tall, so they sit small above the header.
 // Replay: an icon button; on GitHub a link to the page itself, so every picture plays again.
 function replayPill(lang) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="${lang === 'pt' ? 'Rever as animações' : 'Replay the animations'}">
-<rect x=".5" y=".5" width="27" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
-<g transform="translate(14 14)" fill="none" stroke="${C.copper}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 -2.6A5.2 5.2 0 1 0 5.2 1.2"/><path d="M5.3 -5.9V-2.1H1.5"/></g>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="${lang === 'pt' ? 'Rever as animações' : 'Replay the animations'}">
+<rect x=".5" y=".5" width="19" height="19" rx="9.5" fill="${C.raised}" stroke="${C.line}"/>
+<g transform="translate(10 10) scale(.7)" fill="none" stroke="${C.copper}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 -2.6A5.2 5.2 0 1 0 5.2 1.2"/><path d="M5.3 -5.9V-2.1H1.5"/></g>
+</svg>
+`;
+}
+
+// Profile views: a small chip in the page colors, with the count komarev.com had at the last redraw.
+// Without a count it shows the label alone.
+function viewsPill(count) {
+  const LABEL = 'PROFILE VIEWS';
+  const LS = 8.5;
+  const NS = 10.5;
+  const TRACK = 0.8;
+  const PAD = 9;
+  const n = count ? count.toLocaleString('en-US') : '';
+  const labelW = monoW(LABEL, LS) + (LABEL.length - 1) * TRACK;
+  const numX = PAD + labelW + 6;
+  const W = Math.ceil(n ? numX + monoW(n, NS) + PAD : PAD + labelW + PAD);
+  const mono = `@font-face{font-family:'HK Mono';font-weight:100 900;src:url(data:font/woff2;base64,${b64('./fonts/geist-mono.woff2')}) format('woff2')}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 20" width="${W}" height="20" role="img" aria-label="${n ? `Profile views: ${n}` : 'Profile views'}">
+<style>${mono}
+text{font-family:${MONO};dominant-baseline:central}
+.l{font-size:${LS}px;font-weight:500;letter-spacing:${TRACK}px;fill:${C.muted}}
+.n{font-size:${NS}px;font-weight:600;fill:${C.copper}}</style>
+<rect x=".5" y=".5" width="${W - 1}" height="19" rx="9.5" fill="${C.raised}" stroke="${C.line}"/>
+<text x="${PAD}" y="10.5" class="l">${LABEL}</text>${n ? `\n<text x="${r2(numX)}" y="10.5" class="n">${n}</text>` : ''}
 </svg>
 `;
 }
@@ -607,7 +632,8 @@ function replayPill(lang) {
 const FILES = { hero: 'hero', about: 'about', cardA: 'card-specialist-agent', cardB: 'card-specialist-context', sky: 'sky', tool: 'toolbox' };
 
 // data: { calendar: { totalContributions, weeks }, versions: { agent, context },
-//         inputs: { 'card-specialist-agent.svg', 'card-specialist-context.svg', 'sky.svg', 'stack.svg', 'stack-pt.svg' } }
+//         inputs: { 'card-specialist-agent.svg', 'card-specialist-context.svg', 'sky.svg', 'stack.svg', 'stack-pt.svg' },
+//         views: profile views or null }
 // Writes <picture>-en.svg and <picture>-pt.svg, plus the toolbar buttons, to outDir.
 export function drawPage(data, outDir) {
   cal = data.calendar;
@@ -630,5 +656,6 @@ export function drawPage(data, outDir) {
     report.push(`${lang}: ${Object.entries(svgs).map(([key, v]) => `${key} ${Math.round(v.length / 1024)}K`).join(' · ')}`);
   }
   writeFileSync(resolve(outDir, 'replay.svg'), replayPill('en'));
+  writeFileSync(resolve(outDir, 'views.svg'), viewsPill(data.views));
   return report;
 }

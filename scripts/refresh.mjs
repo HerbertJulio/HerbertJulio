@@ -202,6 +202,21 @@ const PROJECTS = [
   },
 ];
 
+// The profile views counted by komarev.com. Its badge cannot take the page colors, so the README
+// counts each visit with an invisible komarev pixel and shows this number in its own badge.
+// Reading the number counts one visit too: one a day, from this job.
+async function profileViews() {
+  try {
+    const res = await fetch(`https://komarev.com/ghpvc/?username=${encodeURIComponent(login)}&style=flat&label=views`);
+    if (!res.ok) return null;
+    const texts = [...(await res.text()).matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim());
+    const count = Number(texts.at(-1)?.replace(/[^\d]/g, ''));
+    return Number.isFinite(count) && count > 0 ? count : null;
+  } catch {
+    return null;
+  }
+}
+
 async function npmVersion(pkg) {
   try {
     const res = await fetch(`https://registry.npmjs.org/${pkg}/latest`, { headers: { accept: 'application/json' } });
@@ -274,7 +289,8 @@ async function main() {
   inputs['stack-pt.svg'] = repo('stack-pt.svg');
   // The plain pictures stay under their old names, for any README that still points at them.
   for (const [file, svg] of Object.entries(inputs)) if (!file.startsWith('stack')) writeFileSync(resolve(outDir, file), svg);
-  const report = drawPage({ calendar: { totalContributions: cal.total, weeks: cal.weeks }, versions, inputs }, outDir);
+  const views = await profileViews();
+  const report = drawPage({ calendar: { totalContributions: cal.total, weeks: cal.weeks }, versions, inputs, views }, outDir);
   console.log(`wrote the page to ${outDir} (${cal.total} contributions)`);
   for (const line of report) console.log(`  ${line}`);
 }
