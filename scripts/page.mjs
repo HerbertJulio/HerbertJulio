@@ -596,18 +596,6 @@ function page(lang) {
 
 /* ---------------- the toolbar above the page (on GitHub, links) ---------------- */
 // Replay: an icon button; on GitHub a link to the page itself, so every picture plays again.
-// The language button: on GitHub a link to the README in the other language.
-function langLink(to) {
-  const label = to === 'pt' ? 'VER EM PORTUGUÊS' : 'VIEW IN ENGLISH';
-  const w = Math.round(44 + label.length * 7.3 + 14);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 28" width="${w}" height="28" role="img" aria-label="${to === 'pt' ? 'Ver em português' : 'View in English'}">
-<style>${FONTS}</style>
-<rect x=".5" y=".5" width="${w - 1}" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
-<g transform="translate(18 14)" fill="none" stroke="${C.copper}" stroke-width="1.3"><circle r="6"/><ellipse rx="2.6" ry="6"/><path d="M-6 0H6"/></g>
-<text x="34" y="14.5" style="font-family:${MONO};font-weight:600;font-size:11.5px;letter-spacing:1px;dominant-baseline:central" fill="${C.fg}">${label}</text>
-</svg>
-`;
-}
 function replayPill(lang) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="${lang === 'pt' ? 'Rever as animações' : 'Replay the animations'}">
 <rect x=".5" y=".5" width="27" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
@@ -636,13 +624,11 @@ export function drawPage(data, outDir) {
   INPUT = data.inputs;
   mkdirSync(outDir, { recursive: true });
   const report = [];
-  for (const lang of ['en', 'pt']) {
+  for (const lang of ['en']) {
     const { svgs } = page(lang);
     for (const [key, svg] of Object.entries(svgs)) writeFileSync(resolve(outDir, `${FILES[key]}-${lang}.svg`), svg);
     report.push(`${lang}: ${Object.entries(svgs).map(([key, v]) => `${key} ${Math.round(v.length / 1024)}K`).join(' · ')}`);
   }
   writeFileSync(resolve(outDir, 'replay.svg'), replayPill('en'));
-  writeFileSync(resolve(outDir, 'lang-pt.svg'), langLink('pt'));
-  writeFileSync(resolve(outDir, 'lang-en.svg'), langLink('en'));
   return report;
 }

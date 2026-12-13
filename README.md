@@ -1,7 +1,6 @@
 <p align="right">
 <picture><img src="https://komarev.com/ghpvc/?username=HerbertJulio&style=for-the-badge&color=e8894a&label=PROFILE+VIEWS" height="28" alt="Profile views"></picture>
 <a href="https://github.com/HerbertJulio"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/replay.svg" height="28" title="Replay the animations" alt="Replay the animations"></a>
-<a href="README.pt-BR.md"><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/lang-pt.svg" height="28" title="Ver em português" alt="Ver em português"></a>
 </p>
 
 <p><picture><img src="https://raw.githubusercontent.com/HerbertJulio/HerbertJulio/output/hero-en.svg" width="100%" alt="Herbert Cotta, senior full-stack and AI engineer in Rio de Janeiro. Micro-frontends and AI agents, in TypeScript. A terminal agent reads the profile: contributions, the last 30 days, current projects and achievements."></picture></p>
