@@ -596,6 +596,19 @@ function page(lang) {
 
 /* ---------------- the toolbar above the page (on GitHub, links) ---------------- */
 // Replay: an icon button; on GitHub a link to the page itself, so every picture plays again.
+// The Portuguese switch: the summary of a <details> on GitHub, so one click opens the
+// Portuguese pictures right there, on the profile, and another click closes them.
+function ptToggle() {
+  const label = 'VER EM PORTUGUÊS';
+  const w = Math.round(44 + label.length * 7.3 + 14);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 28" width="${w}" height="28" role="img" aria-label="Ver em português">
+<style>${FONTS}</style>
+<rect x=".5" y=".5" width="${w - 1}" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
+<g transform="translate(18 14)" fill="none" stroke="${C.copper}" stroke-width="1.3"><circle r="6"/><ellipse rx="2.6" ry="6"/><path d="M-6 0H6"/></g>
+<text x="34" y="14.5" style="font-family:${MONO};font-weight:600;font-size:11.5px;letter-spacing:1px;dominant-baseline:central" fill="${C.fg}">${label}</text>
+</svg>
+`;
+}
 function replayPill(lang) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="${lang === 'pt' ? 'Rever as animações' : 'Replay the animations'}">
 <rect x=".5" y=".5" width="27" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
@@ -623,29 +636,13 @@ export function drawPage(data, outDir) {
   L = words();
   INPUT = data.inputs;
   mkdirSync(outDir, { recursive: true });
-  const en = page('en').svgs, pt = page('pt').svgs;
   const report = [];
-  for (const key of Object.keys(en)) {
-    const svg = bilingual(en[key], pt[key]);
-    writeFileSync(resolve(outDir, `${FILES[key]}-duo.svg`), svg);
-    report.push(`${key} ${Math.round(svg.length / 1024)}K`);
+  for (const lang of ['en', 'pt']) {
+    const { svgs } = page(lang);
+    for (const [key, svg] of Object.entries(svgs)) writeFileSync(resolve(outDir, `${FILES[key]}-${lang}.svg`), svg);
+    report.push(`${lang}: ${Object.entries(svgs).map(([key, v]) => `${key} ${Math.round(v.length / 1024)}K`).join(' · ')}`);
   }
   writeFileSync(resolve(outDir, 'replay.svg'), replayPill('en'));
-  return [report.join(' · ')];
-}
-
-// GitHub cannot switch languages on a click, so every picture carries both: English while the
-// page builds, then all pictures fade to Portuguese and back together, every SWAP seconds.
-const SWAP_AT = 12, SWAP = 20;
-function bilingual(en, pt) {
-  const open = en.match(/<svg[^>]*>/)[0];
-  const inner = (svg) => svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
-  // The Portuguese copy reuses the fonts of the English one and gets its own animation names.
-  const ptInner = inner(pt).replace(/@font-face\{[^}]*\}\n?/g, '').replace(/\bk(\d+)\b/g, 'q$1');
-  if (ptInner.includes('base64,')) throw new Error('fonts left in the Portuguese copy');
-  const css = `<style>.lang-en{animation:lang-en ${SWAP}s ease-in-out ${SWAP_AT}s infinite both}
-.lang-pt{opacity:0;animation:lang-pt ${SWAP}s ease-in-out ${SWAP_AT}s infinite both}
-@keyframes lang-en{0%{opacity:1}4%{opacity:0}50%{opacity:0}54%{opacity:1}100%{opacity:1}}
-@keyframes lang-pt{0%{opacity:0}4%{opacity:1}50%{opacity:1}54%{opacity:0}100%{opacity:0}}</style>`;
-  return `${open}\n${css}\n<g class="lang-en">${inner(en)}</g>\n<g class="lang-pt">${ptInner}</g>\n</svg>\n`;
+  writeFileSync(resolve(outDir, 'pt-toggle.svg'), ptToggle());
+  return report;
 }
