@@ -258,9 +258,21 @@ ${parts.map((p, i) => `<g class="${k.rebuild(T, 0, tt + 0.8 + i * 0.14, 'transla
   const HX = TX + 24, HY = BY + 54;
   const PAINT = 2.2, PAINT_D = 1.8, CHUNK = 4;
   for (let w0 = 0; w0 < cal.weeks.length; w0 += CHUNK) {
-    const cells = cal.weeks.slice(w0, w0 + CHUNK).map((w, j) => w.contributionDays.map((d) => `<rect x="${r2(HX + (w0 + j) * step)}" y="${r2(HY + new Date(d.date + 'T00:00:00Z').getUTCDay() * step)}" width="${cell}" height="${cell}" rx="1.6" fill="${heat[d.contributionLevel]}"/>`).join('')).join('');
+    // Cells grouped by weekday, so each row can blink on its own once the log is painted.
+    const rows = Array.from({ length: 7 }, () => []);
+    cal.weeks.slice(w0, w0 + CHUNK).forEach((w, j) => w.contributionDays.forEach((d) => {
+      const wd = new Date(d.date + 'T00:00:00Z').getUTCDay();
+      rows[wd].push(`<rect x="${r2(HX + (w0 + j) * step)}" y="${r2(HY + wd * step)}" width="${cell}" height="${cell}" rx="1.6" fill="${heat[d.contributionLevel]}"/>`);
+    }));
+    const cells = rows.map((r, wd) => `<g class="hr${wd}">${r.join('')}</g>`).join('');
     layers.panels.push(`<g class="${k.rebuild(T, 0, PAINT + ((w0 + CHUNK / 2) / cal.weeks.length) * PAINT_D, 'scale(.4)')}">${cells}</g>`);
   }
+  // The log stays live: after the paint, the rows light up one after another, top to bottom,
+  // like a log refreshing.
+  const BLINK = 3.2, B0 = r2((PAINT + PAINT_D + 0.8) * PACE);
+  k.css += `${Array.from({ length: 7 }, (_, wd) => `.hr${wd}{animation:hrow ${BLINK}s ease-in-out ${r2(B0 + wd * 0.16)}s infinite both}`).join('\n')}
+@keyframes hrow{0%{opacity:1}14%{opacity:1}34%{opacity:.42}86%{opacity:.42}100%{opacity:1}}
+`;
   const LEGEND = 4.4;
   const lg = t.legend;
   layers.panels.push(`<text x="${HX}" y="${BY + BH - 20}" class="desc ${k.rebuild(T, 0, LEGEND, 'translate(-12px,0px)', 'translate(0px,0px)', '0 50%')}"><tspan fill="${C.fg}">${esc(lg[0])}</tspan>${esc(lg[1])}<tspan fill="${C.fg}">${esc(lg[2])}</tspan>${esc(lg[3])}<tspan fill="${C.fg}">${esc(lg[4])}</tspan>${esc(lg[5])}</text>`);
