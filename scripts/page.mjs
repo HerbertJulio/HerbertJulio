@@ -596,12 +596,11 @@ function page(lang) {
 
 /* ---------------- the toolbar above the page (on GitHub, links) ---------------- */
 // Replay: an icon button; on GitHub a link to the page itself, so every picture plays again.
-// The Portuguese switch: the summary of a <details> on GitHub, so one click opens the
-// Portuguese pictures right there, on the profile, and another click closes them.
-function ptToggle() {
-  const label = 'VER EM PORTUGUÊS';
+// The language button: on GitHub a link to the README in the other language.
+function langLink(to) {
+  const label = to === 'pt' ? 'VER EM PORTUGUÊS' : 'VIEW IN ENGLISH';
   const w = Math.round(44 + label.length * 7.3 + 14);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 28" width="${w}" height="28" role="img" aria-label="Ver em português">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 28" width="${w}" height="28" role="img" aria-label="${to === 'pt' ? 'Ver em português' : 'View in English'}">
 <style>${FONTS}</style>
 <rect x=".5" y=".5" width="${w - 1}" height="27" rx="13.5" fill="${C.raised}" stroke="${C.line}"/>
 <g transform="translate(18 14)" fill="none" stroke="${C.copper}" stroke-width="1.3"><circle r="6"/><ellipse rx="2.6" ry="6"/><path d="M-6 0H6"/></g>
@@ -643,6 +642,7 @@ export function drawPage(data, outDir) {
     report.push(`${lang}: ${Object.entries(svgs).map(([key, v]) => `${key} ${Math.round(v.length / 1024)}K`).join(' · ')}`);
   }
   writeFileSync(resolve(outDir, 'replay.svg'), replayPill('en'));
-  writeFileSync(resolve(outDir, 'pt-toggle.svg'), ptToggle());
+  writeFileSync(resolve(outDir, 'lang-pt.svg'), langLink('pt'));
+  writeFileSync(resolve(outDir, 'lang-en.svg'), langLink('en'));
   return report;
 }
